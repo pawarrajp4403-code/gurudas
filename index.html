@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soham ❤️ Shreya | Royal Indian Wedding Invitation</title>
+
+    <!-- Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Soham ❤️ Shreya - Royal Wedding Invitation">
+    <meta property="og:description" content="We cordially invite you to celebrate the royal wedding of Soham and Shreya. Join us in our journey of love and togetherness.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts - Preload for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            900: '#1A0407',
+                            800: '#2C080E',
+                            700: '#4A0E17',
+                            600: '#681522',
+                            500: '#8A1C2E',
+                        },
+                        gold: {
+                            100: '#FFF8E1',
+                            200: '#F5E5C9',
+                            300: '#E6C894',
+                            400: '#D4AF37',
+                            500: '#AA820A',
+                            600: '#856404',
+                        },
+                        maroon: '#50000B',
+                        ivory: '#FAF6F0',
+                        blush: '#FDF0F0',
+                    },
+                    fontFamily: {
+                        cinzelDeco: ['"Cinzel Decorative"', 'serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 25px rgba(212, 175, 55, 0.4)',
+                        'gold-lg': '0 10px 35px rgba(212, 175, 55, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .gold-text-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-bg-gradient {
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+        }
+
+        #petalCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: spinSlow 40s linear infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.05); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        .royal-glass {
+            background: rgba(44, 8, 14, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media print {
+            #petalCanvas, #sound-btn, #nav-bar, #rsvp, .no-print, #whatsapp-share {
+                display: none !important;
+            }
+            body {
+                background: #FAF6F0 !important;
+                color: #2C080E !important;
+            }
+        }
+
+        /* Performance optimizations */
+        .reduce-motion *,
+        .reduce-motion *::before,
+        .reduce-motion *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        /* Will-change for animated elements */
+        #petalCanvas { will-change: transform; }
+        .animate-petal { will-change: transform, opacity; }
+    </style>
+</head>
+
+<body class="bg-burgundy-900 text-ivory font-sans selection:bg-gold-400 selection:text-burgundy-900 overflow-x-hidden">
+
+    <!-- Petals Canvas Animation -->
+    <canvas id="petalCanvas"></canvas>
+
+    <!-- FLOATING MUSIC TOGGLE BUTTON -->
+    <div class="fixed bottom-6 right-6 z-50 flex items-center gap-2">
+        <button id="sound-btn" onclick="toggleAudio()" class="royal-glass p-3.5 rounded-full text-gold-400 shadow-gold-glow hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center border border-gold-400/50 group" title="Toggle Wedding Music" aria-label="Toggle background music">
+            <i id="sound-icon" class="fa-solid fa-music text-xl text-gold-400 group-hover:rotate-12 transition-transform"></i>
+            <span id="sound-text" class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out text-xs font-semibold tracking-wider text-gold-300 pl-0 group-hover:pl-2">PLAY MUSIC</span>
+        </button>
+    </div>
+
+    <!-- QUICK SHARE / WHATSAPP & TOP BUTTONS -->
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col gap-3">
+        <a id="whatsapp-share" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+        <button onclick="scrollToTop()" class="royal-glass p-3 rounded-full text-gold-400 hover:scale-110 transition-transform duration-300 border border-gold-400/30" title="Back to Top" aria-label="Scroll to top">
+            <i class="fa-solid fa-arrow-up text-lg"></i>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 1. OPENING ENVELOPE OVERLAY -->
+    <!-- ========================================== -->
+    <div id="envelope-overlay" class="fixed inset-0 z-50 bg-burgundy-900 flex items-center justify-center p-4 transition-opacity duration-1000">
+        <div class="w-full max-w-lg relative">
+            <div class="absolute -top-10 -left-10 text-gold-400/30 text-4xl pulse-glow"><i class="fa-solid fa-sparkles"></i></div>
+            <div class="absolute -bottom-10 -right-10 text-gold-400/30 text-4xl pulse-glow" style="animation-delay: 1.5s"><i class="fa-solid fa-sparkles"></i></div>
+
+            <div class="relative w-full bg-burgundy-800 rounded-xl shadow-2xl border-2 border-gold-400/50 p-6 sm:p-8 text-center overflow-hidden">
+                <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+                    <svg class="w-96 h-96 spin-slow fill-gold-400" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,2"/>
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                        <path d="M50 5 L55 20 L70 20 L58 30 L62 45 L50 35 L38 45 L42 30 L30 20 L45 20 Z" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 border border-gold-400/40 p-6 sm:p-10 rounded-lg bg-burgundy-900/90 shadow-inner">
+                    <div class="text-gold-400 font-script text-3xl sm:text-4xl mb-2">You Are Cordially Invited</div>
+                    <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto my-3"></div>
+                    <h1 class="font-cinzelDeco text-3xl sm:text-4xl font-bold gold-text-gradient my-4 tracking-wider" id="env-names">
+                        SOHAM & SHREYA
+                    </h1>
+                    <p class="font-cormorant text-lg sm:text-xl text-gold-200 italic mb-6">
+                        Together with our families, we request the honor of your presence to celebrate our royal union.
+                    </p>
+
+                    <div class="relative my-6 flex justify-center">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-yellow-600 via-gold-400 to-amber-700 flex items-center justify-center shadow-gold-glow border-2 border-yellow-200 transform hover:scale-105 transition-transform duration-300 cursor-pointer" onclick="openInvitation()" role="button" tabindex="0" aria-label="Open invitation">
+                            <div class="w-16 h-16 rounded-full border border-yellow-900/40 flex flex-col items-center justify-center text-burgundy-900 font-cinzel font-bold text-xs">
+                                <span class="text-sm">S ❤️ S</span>
+                                <span class="text-[9px] uppercase tracking-widest font-sans font-semibold">OPEN</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openInvitation()" class="gold-bg-gradient text-burgundy-900 font-cinzel font-bold text-sm tracking-widest px-8 py-3 rounded-full shadow-gold-glow hover:brightness-110 active:scale-95 transition-all duration-300 uppercase">
+                        <i class="fa-solid fa-envelope-open mr-2"></i> Open Invitation
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN WEBSITE CONTENT -->
+    <!-- ========================================== -->
+    <div id="main-content" class="opacity-0 transition-opacity duration-1000">
+
+        <!-- STICKY NAVIGATION BAR -->
+        <nav id="nav-bar" class="fixed top-0 left-0 w-full z-40 bg-burgundy-900/90 backdrop-blur-md border-b border-gold-400/20 py-3 px-4 sm:px-8 transition-all duration-300">
+            <div class="max-w-7xl mx-auto flex items-center justify-between">
+                <a href="#hero" class="font-cinzel text-lg sm:text-xl font-bold gold-text-gradient tracking-wider" id="nav-brand">
+                    S & S
+                </a>
+
+                <div class="hidden md:flex items-center space-x-6 font-cinzel text-xs tracking-widest text-gold-200">
+                    <a href="#hero" class="hover:text-gold-400 transition-colors">HOME</a>
+                    <a href="#couple" class="hover:text-gold-400 transition-colors">THE COUPLE</a>
+                    <a href="#story" class="hover:text-gold-400 transition-colors">OUR STORY</a>
+                    <a href="#events" class="hover:text-gold-400 transition-colors">EVENTS</a>
+                    <a href="#venue" class="hover:text-gold-400 transition-colors">VENUE</a>
+                    <a href="#family" class="hover:text-gold-400 transition-colors">FAMILY</a>
+                    <a href="#gallery" class="hover:text-gold-400 transition-colors">GALLERY</a>
+                    <a href="#rsvp" class="gold-bg-gradient text-burgundy-900 font-bold px-4 py-1.5 rounded-full hover:brightness-110 transition-all">RSVP</a>
+                </div>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gold-400 text-xl focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden md:hidden bg-burgundy-800 border-t border-gold-400/20 mt-3 pt-3 pb-4 space-y-3 font-cinzel text-xs text-center">
+                <a href="#hero" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">HOME</a>
+                <a href="#couple" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">THE COUPLE</a>
+                <a href="#story" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">OUR STORY</a>
+                <a href="#events" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">EVENTS</a>
+                <a href="#venue" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">VENUE</a>
+                <a href="#family" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">FAMILY</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="block text-gold-200 py-1">GALLERY</a>
+                <a href="#rsvp" onclick="toggleMobileMenu()" class="inline-block gold-bg-gradient text-burgundy-900 font-bold px-6 py-2 rounded-full mt-2">RSVP NOW</a>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 text-center overflow-hidden">
+            <div class="relative z-10 max-w-4xl mx-auto space-y-6">
+                <div class="flex justify-center mb-4">
+                    <div class="text-gold-400 text-2xl sm:text-3xl font-cinzel border-b border-t border-gold-400/40 px-6 py-1">
+                        ॥ श्री गणेशाय नमः ॥
+                    </div>
+                </div>
+
+                <p class="font-script text-3xl sm:text-5xl text-gold-300">Two Souls, One Beautiful Journey</p>
+
+                <div class="py-4">
+                    <h1 class="font-cinzelDeco text-4xl sm:text-6xl md:text-7xl font-extrabold gold-text-gradient tracking-widest leading-tight" id="hero-groom">SOHAM</h1>
+                    <div class="my-2 font-script text-4xl sm:text-6xl text-gold-400">&</div>
+                    <h1 class="font-cinzelDeco text-4xl sm:text-6xl md:text-7xl font-extrabold gold-text-gradient tracking-widest leading-tight" id="hero-bride">SHREYA</h1>
+                </div>
+
+                <div class="w-48 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto"></div>
+
+                <p class="font-cormorant text-xl sm:text-2xl text-gold-100 max-w-2xl mx-auto leading-relaxed italic">
+                    "Together with our families, we cordially invite you to celebrate the beginning of our forever."
+                </p>
+
+                <!-- Live Countdown Box -->
+                <div class="pt-8">
+                    <div class="text-xs font-cinzel tracking-widest text-gold-400 uppercase mb-4">Counting Down To The Royal Celebration</div>
+                    <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+                        <div class="royal-glass p-3 sm:p-4 rounded-xl border border-gold-400/30">
+                            <span id="days" class="block font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</span>
+                            <span class="text-[10px] sm:text-xs font-sans text-gold-300 uppercase tracking-widest">Days</span>
+                        </div>
+                        <div class="royal-glass p-3 sm:p-4 rounded-xl border border-gold-400/30">
+                            <span id="hours" class="block font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</span>
+                            <span class="text-[10px] sm:text-xs font-sans text-gold-300 uppercase tracking-widest">Hours</span>
+                        </div>
+                        <div class="royal-glass p-3 sm:p-4 rounded-xl border border-gold-400/30">
+                            <span id="minutes" class="block font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</span>
+                            <span class="text-[10px] sm:text-xs font-sans text-gold-300 uppercase tracking-widest">Mins</span>
+                        </div>
+                        <div class="royal-glass p-3 sm:p-4 rounded-xl border border-gold-400/30">
+                            <span id="seconds" class="block font-cinzel text-2xl sm:text-4xl font-bold gold-text-gradient">00</span>
+                            <span class="text-[10px] sm:text-xs font-sans text-gold-300 uppercase tracking-widest">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRIDE & GROOM PORTRAITS -->
+        <section id="couple" class="py-20 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <p class="font-script text-3xl text-gold-400">The Royal Couple</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient tracking-wider">GROOM & BRIDE</h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
+                <div class="royal-glass rounded-2xl p-6 sm:p-8 border border-gold-400/40 text-center relative">
+                    <div class="w-48 h-64 sm:w-56 sm:h-72 mx-auto mb-6 rounded-full overflow-hidden border-4 border-gold-400/60 p-1 flex items-center justify-center bg-burgundy-800">
+                        <i class="fa-solid fa-user-tie text-6xl text-gold-400/80"></i>
+                    </div>
+                    <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 mb-1" id="card-groom-name">SOHAM</h3>
+                    <p class="font-script text-xl text-gold-400 mb-4">The Royal Groom</p>
+                </div>
+
+                <div class="royal-glass rounded-2xl p-6 sm:p-8 border border-gold-400/40 text-center relative">
+                    <div class="w-48 h-64 sm:w-56 sm:h-72 mx-auto mb-6 rounded-full overflow-hidden border-4 border-gold-400/60 p-1 flex items-center justify-center bg-burgundy-800">
+                        <i class="fa-solid fa-user-ninja text-6xl text-gold-400/80"></i>
+                    </div>
+                    <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-gold-300 mb-1" id="card-bride-name">SHREYA</h3>
+                    <p class="font-script text-xl text-gold-400 mb-4">The Royal Bride</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WEDDING CEREMONIES -->
+        <section id="events" class="py-20 px-4 max-w-7xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <p class="font-script text-3xl text-gold-400">Sacred Rituals & Celebrations</p>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient tracking-wider">WEDDING CEREMONIES</h2>
+                <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto"></div>
+            </div>
+            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+        <!-- VENUE -->
+        <section id="venue" class="py-20 px-4 bg-burgundy-800/40 border-t border-b border-gold-400/20 text-center">
+            <div class="max-w-5xl mx-auto space-y-8">
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-text-gradient tracking-wider">WEDDING VENUE</h2>
+                <div class="royal-glass p-8 rounded-2xl border border-gold-400/40 space-y-6">
+                    <h3 class="font-cinzel text-2xl font-bold text-gold-300" id="venue-title">The Royal Grand Resort</h3>
+                    <p class="font-cormorant text-xl text-gold-100 italic" id="venue-address">Address Placeholder</p>
+                    <a id="directions-btn" href="#" target="_blank" class="inline-block gold-bg-gradient text-burgundy-900 font-cinzel font-bold text-sm px-8 py-3 rounded-full uppercase">
+                        Get Directions on Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAMILY DETAILS -->
+        <section id="family" class="py-20 px-4 max-w-6xl mx-auto">
+            <div class="text-center mb-16 space-y-3">
+                <h2 class="font-cinzel text-3xl font-bold gold-text-gradient">OUR BELOVED FAMILIES</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="royal-glass p-8 rounded-2xl border border-gold-400/30 text-center space-y-2">
+                    <h3 class="font-cinzel text-xl font-bold text-gold-300">GROOM'S FAMILY</h3>
+                    <p class="font-bold text-gold-200" id="fam-groom-father"></p>
+                    <p class="font-bold text-gold-200" id="fam-groom-mother"></p>
+                </div>
+                <div class="royal-glass p-8 rounded-2xl border border-gold-400/30 text-center space-y-2">
+                    <h3 class="font-cinzel text-xl font-bold text-gold-300">BRIDE'S FAMILY</h3>
+                    <p class="font-bold text-gold-200" id="fam-bride-father"></p>
+                    <p class="font-bold text-gold-200" id="fam-bride-mother"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP SECTION -->
+        <section id="rsvp" class="py-20 px-4 max-w-4xl mx-auto">
+            <div class="royal-glass p-8 rounded-3xl border-2 border-gold-400/50 text-center">
+                <h2 class="font-cinzel text-3xl font-bold gold-text-gradient mb-6">WILL YOU JOIN US?</h2>
+                <form id="rsvp-form" onsubmit="handleRSVP(event)" class="space-y-4">
+                    <input type="text" id="guest-name" required placeholder="Your Name" class="w-full bg-burgundy-900/80 border border-gold-400/40 rounded-xl px-4 py-3 text-ivory">
+                    <input type="tel" id="guest-phone" required placeholder="Phone Number" class="w-full bg-burgundy-900/80 border border-gold-400/40 rounded-xl px-4 py-3 text-ivory">
+                    <button type="submit" class="gold-bg-gradient text-burgundy-900 font-cinzel font-bold px-10 py-3 rounded-full uppercase">Submit RSVP</button>
+                </form>
+                <div id="rsvp-success" class="hidden text-gold-300 font-cinzel text-xl py-6">Thank You For Your RSVP!</div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-16 px-4 bg-burgundy-900 border-t border-gold-400/30 text-center">
+            <h2 class="font-cinzelDeco text-3xl font-bold gold-text-gradient" id="footer-names">SOHAM ❤️ SHREYA</h2>
+            <p class="font-cormorant text-xl text-gold-200 italic mt-2">Thank You For Being A Part Of Our Special Journey.</p>
+        </footer>
+    </div>
+
+    <!-- CONFIGURATION & SCRIPT -->
+    <script>
+        // ==========================================
+        // EDIT CONFIGURATION DATA HERE:
+        // ==========================================
+        const weddingConfig = {
+            groomName: "Soham Pawar",
+            brideName: "Shreya Kulkarni",
+            groomShort: "SOHAM",
+            brideShort: "SHREYA",
+            weddingDate: "2027-11-28T11:30:00",
+            groomFather: "Mr. Ramesh Pawar",
+            groomMother: "Mrs. Sunita Pawar",
+            brideFather: "Mr. Vijay Kulkarni",
+            brideMother: "Mrs. Anjali Kulkarni",
+            venueName: "The Royal Grand Resort & Lawns",
+            venueAddress: "Main Highway, Pune, Maharashtra - 411028",
+            googleMapsLink: "https://maps.app.goo.gl/7NLxUaNfTSbKVBr6A?g_st=aw",
+            ceremonies: [
+                { name: "Haldi Ceremony", icon: "fa-sun", color: "text-amber-400", date: "Nov 26, 2027", time: "10:00 AM", venue: "Lawn A" },
+                { name: "Mehendi Night", icon: "fa-leaf", color: "text-emerald-400", date: "Nov 26, 2027", time: "04:00 PM", venue: "Courtyard" },
+                { name: "Sangeet Night", icon: "fa-music", color: "text-purple-400", date: "Nov 27, 2027", time: "07:00 PM", venue: "Ballroom" },
+                { name: "The Royal Phere", icon: "fa-fire-flame-curved", color: "text-red-400", date: "Nov 28, 2027", time: "11:30 AM", venue: "Main Mandap" },
+                { name: "Grand Reception", icon: "fa-glass-cheers", color: "text-yellow-400", date: "Nov 28, 2027", time: "07:00 PM", venue: "Banquet Hall" }
+            ]
+        };
+
+        // Performance: Detect reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply reduced motion class if needed
+            if (prefersReducedMotion) {
+                document.body.classList.add('reduce-motion');
+            }
+
+            document.getElementById('env-names').innerText = `${weddingConfig.groomShort} & ${weddingConfig.brideShort}`;
+            document.getElementById('nav-brand').innerText = `${weddingConfig.groomShort[0]} & ${weddingConfig.brideShort[0]}`;
+            document.getElementById('hero-groom').innerText = weddingConfig.groomShort;
+            document.getElementById('hero-bride').innerText = weddingConfig.brideShort;
+            document.getElementById('card-groom-name').innerText = weddingConfig.groomShort;
+            document.getElementById('card-bride-name').innerText = weddingConfig.brideShort;
+            document.getElementById('venue-title').innerText = weddingConfig.venueName;
+            document.getElementById('venue-address').innerText = weddingConfig.venueAddress;
+            document.getElementById('directions-btn').href = weddingConfig.googleMapsLink;
+            document.getElementById('fam-groom-father').innerText = weddingConfig.groomFather;
+            document.getElementById('fam-groom-mother').innerText = weddingConfig.groomMother;
+            document.getElementById('fam-bride-father').innerText = weddingConfig.brideFather;
+            document.getElementById('fam-bride-mother').innerText = weddingConfig.brideMother;
+            document.getElementById('footer-names').innerText = `${weddingConfig.groomShort} ❤️ ${weddingConfig.brideShort}`;
+
+            const grid = document.getElementById('events-grid');
+            grid.innerHTML = weddingConfig.ceremonies.map(e => `
+                <div class="royal-glass rounded-2xl p-6 border border-gold-400/30 text-center">
+                    <i class="fa-solid ${e.icon} ${e.color} text-3xl mb-3"></i>
+                    <h3 class="font-cinzel text-xl font-bold text-gold-300 mb-1">${e.name}</h3>
+                    <p class="text-xs text-gold-200">${e.date} • ${e.time}</p>
+                    <p class="text-xs text-gold-400 mt-1">${e.venue}</p>
+                </div>
+            `).join('');
+
+            const shareText = encodeURIComponent(`You are invited to the Royal Wedding of ${weddingConfig.groomShort} & ${weddingConfig.brideShort}!`);
+            document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${shareText}`;
+        });
+
+        // Optimized Countdown - runs only once per second
+        let countdownInterval = null;
+        function updateCountdown() {
+            const diff = new Date(weddingConfig.weddingDate) - new Date();
+            if (diff > 0) {
+                document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('hours').innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+            } else {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').innerHTML = '<div class="col-span-4 text-gold-300 font-cinzel text-2xl py-2">The Celebration Has Begun!</div>';
+            }
+        }
+        countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function openInvitation() {
+            const overlay = document.getElementById('envelope-overlay');
+            const main = document.getElementById('main-content');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                main.classList.remove('opacity-0');
+            }, 800);
+            startAudio();
+        }
+
+        // Audio with error handling and user gesture requirement
+        let audioCtx = null, isPlaying = false;
+        function startAudio() {
+            if (isPlaying) return;
+            try {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isPlaying = true;
+                document.getElementById('sound-text').innerText = 'PAUSE MUSIC';
+                document.getElementById('sound-icon').classList.replace('fa-music', 'fa-volume-high');
+            } catch(e) {
+                console.log('Audio not available:', e);
+            }
+        }
+
+        function toggleAudio() {
+            if (!isPlaying) {
+                startAudio();
+            } else {
+                isPlaying = false;
+                if (audioCtx) {
+                    audioCtx.close().catch(() => {});
+                    audioCtx = null;
+                }
+                document.getElementById('sound-text').innerText = 'PLAY MUSIC';
+                document.getElementById('sound-icon').classList.replace('fa-volume-high', 'fa-music');
+            }
+        }
+
+        // Optimized Petals Animation - respects reduced motion, uses requestAnimationFrame efficiently
+        const canvas = document.getElementById('petalCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        let animationId = null;
+        let lastFrameTime = 0;
+        const TARGET_FPS = 30; // Limit to 30fps for performance
+        const FRAME_INTERVAL = 1000 / TARGET_FPS;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+        resizeCanvas();
+
+        class Petal {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -20;
+                this.size = Math.random() * 6 + 4; // Smaller petals for performance
+                this.speedY = Math.random() * 1 + 0.5;
+                this.color = ['#F8E5E5', '#E6C894', '#E899A5', '#D4AF37'][Math.floor(Math.random() * 4)];
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y > canvas.height + 20) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // Initialize fewer petals for better performance
+        const PETAL_COUNT = prefersReducedMotion ? 0 : (window.innerWidth < 768 ? 15 : 25);
+        for (let i = 0; i < PETAL_COUNT; i++) petals.push(new Petal());
+
+        function animatePetals(currentTime) {
+            // Throttle frame rate
+            if (currentTime - lastFrameTime < FRAME_INTERVAL) {
+                animationId = requestAnimationFrame(animatePetals);
+                return;
+            }
+            lastFrameTime = currentTime;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            animationId = requestAnimationFrame(animatePetals);
+        }
+
+        // Start animation only if not reduced motion
+        if (!prefersReducedMotion) {
+            animatePetals(0);
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (animationId) cancelAnimationFrame(animationId);
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (audioCtx) audioCtx.close().catch(() => {});
+        });
+
+        function handleRSVP(e) {
+            e.preventDefault();
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('rsvp-success').classList.remove('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.querySelector('[onclick="toggleMobileMenu()"]');
+            menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
